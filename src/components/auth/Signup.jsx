@@ -2,15 +2,17 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
+import { useAuth } from '../../Hooks/hook';
 
 function Signup() {
-
     const [IsPasswordVisible, setIsPasswordVisible] = useState(false);
     const [Password, setPassword] = useState("");
     const [Email, setEmail] = useState("");
     const [Name, setName] = useState("");
     const [Username, setUsername] = useState("");
     const [Error, setError] = useState("");
+
+    const {signup} = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -23,6 +25,12 @@ function Signup() {
         if (strength !== "Strong") {
             setError("Please create a strong password");
             return;
+        }
+
+        try {
+            await signup({email:Email, username: Username, password: Password, name: Name})
+        } catch (error) {
+            console.log(error);
         }
 
         setError("");

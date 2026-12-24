@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
+import { useAuth } from '../../Hooks/hook';
 
 function Login() {
     const [Password, setPassword] = useState("");
@@ -9,12 +10,20 @@ function Login() {
     const [Error, setError] = useState("");
     const [IsPasswordVisible, setIsPasswordVisible] = useState(false);
 
+    const {login} = useAuth();
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!Username.trim() || !Password) {
             setError("Please enter username and password");
             return;
+        }
+
+        try {
+            await login({username: Username, password: Password});
+            console.log("Login Successfully");
+        } catch (error) {
+            console.log(error);
         }
 
         setError("");
