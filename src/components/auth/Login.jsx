@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../Hooks/hook';
 import AuthLoader from './AuthLoader';
@@ -11,6 +11,7 @@ function Login() {
     const [IsPasswordVisible, setIsPasswordVisible] = useState(false);
 
     const {login, loading} = useAuth();
+    const navigate = useNavigate();
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -25,6 +26,8 @@ function Login() {
         } catch (error) {
             console.log(error);
         }
+
+        navigate("/");
 
         setError("");
 
