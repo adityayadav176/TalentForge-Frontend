@@ -1,8 +1,8 @@
-
 import React, { useState } from 'react';
 import { NavLink } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../Hooks/hook';
+import AuthLoader from './AuthLoader';
 
 function Login() {
     const [Password, setPassword] = useState("");
@@ -10,7 +10,7 @@ function Login() {
     const [Error, setError] = useState("");
     const [IsPasswordVisible, setIsPasswordVisible] = useState(false);
 
-    const {login} = useAuth();
+    const {login, loading} = useAuth();
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -33,6 +33,7 @@ function Login() {
     };
 
     return (
+        <>
         <main className="
             min-h-screen w-full
             px-4 py-6 sm:px-6
@@ -210,9 +211,12 @@ function Login() {
                         Signup
                     </NavLink>
                 </div>
-
+                
             </form>
+            
         </main>
+        {loading && <AuthLoader/>}
+        </>
     );
 }
 

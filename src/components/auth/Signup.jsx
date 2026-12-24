@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../Hooks/hook';
-
+import AuthLoader from './AuthLoader';
 function Signup() {
     const [IsPasswordVisible, setIsPasswordVisible] = useState(false);
     const [Password, setPassword] = useState("");
@@ -12,7 +12,7 @@ function Signup() {
     const [Username, setUsername] = useState("");
     const [Error, setError] = useState("");
 
-    const {signup} = useAuth();
+    const {signup, loading} = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -82,6 +82,7 @@ function Signup() {
     };
 
     return (
+        <>
         <main className="
             min-h-screen w-full
             px-4 py-6 sm:px-6
@@ -323,6 +324,10 @@ function Signup() {
 
             </form>
         </main>
+        {loading && (
+  <AuthLoader message="Creating your account..." />
+)}
+        </>
     );
 }
 
