@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import Navbar from './pages/Navbar'
 import Footer from './pages/Footer'
 import PageNotFound from './pages/PageNotFound'
+import InterviewReport from "./components/Interview/InterviewReport"
 
 function App() {
   const location = useLocation();
@@ -19,6 +20,7 @@ function App() {
     <Routes>
         <Route path='/' element={<Protected><Home/></Protected>}/>
         <Route path='/login' element={<Login/>}/>
+        <Route path='/report' element={<InterviewReport/>}/>
         <Route path='/interviewReportInput' element={<Protected><InterviewReportInputs/></Protected>}/>
         <Route path='/signup' element={<Signup/>}/>
         <Route path='*' element={<PageNotFound/>}/>
