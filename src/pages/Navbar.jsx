@@ -11,17 +11,18 @@ function Navbar() {
             <div className='bg-[#30230D] p-2 text-[#F5A000] flex items-center justify-center h-8 w-8 rounded-full'>
                 <Brain size={25}/>
             </div>
-            <span className='font-serif '>TalentForge</span>
+            <span className='font-serif font-bold md:text-2xl'>TalentForge</span>
         </div>
         <div className='md:flex justify-between gap-3 text-sm hidden'>
-            <NavLink to="/" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>Overview</NavLink>
-            <NavLink to="/plan-builder" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>Plan Builder</NavLink>
-            <NavLink to="/About" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>How It Works</NavLink>
+            <NavLink to="/" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}><span className='font-bold'>Overview</span></NavLink>
+            <NavLink to="/plan-builder" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}><span className='font-bold'>Plan Builder</span></NavLink>
+            <NavLink to="/about" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}><span className='font-bold'>How It Works</span></NavLink>
+            <NavLink to="/reports" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}><span className='font-bold'>Reports</span></NavLink>
         </div>
         <div className='flex gap-4 items-center justify-center'>
-            <span className='hidden md:block'>Resume Upload</span>
-            <button type="button" onClick={() => navigate("/interviewReportInput")} className='flex items-center justify-center gap-2 bg-[#F5A000] hover:bg-[#d68b01] cursor-pointer rounded-2xl p-2 text-[#0E0E10]'>
-                <span>Build Plan</span>
+            <span className='hidden md:block font-bold'>Resume Upload</span>
+            <button type="button" onClick={() => navigate("/interviewReportInput")} className='flex items-center justify-center gap-1 bg-[#F5A000] hover:bg-[#d68b01] cursor-pointer rounded-2xl p-2 text-[#0E0E10]'>
+                <span className='font-bold'>Build Plan</span>
                 <ArrowRight size={20}/>
             </button>
         </div>

@@ -11,10 +11,7 @@ function InterviewReportInputs() {
   const {Loading, generateInterviewReport} = useInterviewReport();
 
   const handleSubmit = async() => {
-    console.log("File Name:", Resume.name);
-    console.log("File Size:", Resume.size);
-    console.log("File Type:", Resume.type);
-    console.log("File Constructor:", Resume.constructor.name);
+
     if(!JobDescription) {
       alert("Job Description is Required");
       return;
