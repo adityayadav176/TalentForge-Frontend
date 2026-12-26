@@ -12,7 +12,7 @@ import InterviewReport from "./components/Interview/InterviewReport"
 function App() {
   const location = useLocation();
   const isAuthPage = ['/login', '/signup'].includes(location.pathname);
-  const isKnownPage = ['/', '/login', '/signup', '/interviewReportInput'].includes(location.pathname);
+  const isKnownPage = ['/', '/login', '/signup', '/interviewReportInput', '/report'].includes(location.pathname);
   const showLayout = !isAuthPage && isKnownPage;
   return (
     <>
@@ -20,7 +20,7 @@ function App() {
     <Routes>
         <Route path='/' element={<Protected><Home/></Protected>}/>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/report' element={<InterviewReport/>}/>
+        <Route path='/report' element={<Protected><InterviewReport/></Protected>}/>
         <Route path='/interviewReportInput' element={<Protected><InterviewReportInputs/></Protected>}/>
         <Route path='/signup' element={<Signup/>}/>
         <Route path='*' element={<PageNotFound/>}/>

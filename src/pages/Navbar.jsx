@@ -14,9 +14,9 @@ function Navbar() {
             <span className='font-serif '>TalentForge</span>
         </div>
         <div className='md:flex justify-between gap-3 text-sm hidden'>
-            <NavLink to="/">Overview</NavLink>
-            <NavLink to="/plan-builder">Plan Builder</NavLink>
-            <NavLink to="/About">How It Works</NavLink>
+            <NavLink to="/" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>Overview</NavLink>
+            <NavLink to="/plan-builder" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>Plan Builder</NavLink>
+            <NavLink to="/About" className={({isActive}) => isActive ? "text-[#F5A000]" : ""}>How It Works</NavLink>
         </div>
         <div className='flex gap-4 items-center justify-center'>
             <span className='hidden md:block'>Resume Upload</span>
