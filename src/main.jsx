@@ -5,15 +5,18 @@ import './index.css';
 import { BrowserRouter } from 'react-router';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { InterviewProvider } from './context/InterviewContext.jsx';
+import { TitleProvider } from './context/TitleContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
+    <TitleProvider>
     <AuthProvider>
       <InterviewProvider>
         <App />
       </InterviewProvider>
       </AuthProvider>
+      </TitleProvider>
     </BrowserRouter>
   </StrictMode>
 );
