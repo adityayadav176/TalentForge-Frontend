@@ -30,7 +30,6 @@ export const TitleProvider = ({children}) => {
         setTitle(pageTitle || "TalentForge");
 
         document.title = `${pageTitle || "TalentForge"} | TalentForge`;
-        console.log(currentLocation);
     }, [location.pathname])
     return (
         <TitleContext.Provider value={{Title, setTitle}}>

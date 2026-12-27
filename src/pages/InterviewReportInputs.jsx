@@ -1,8 +1,11 @@
-import { ArrowRight, Brain, File, FileText, FileTextSparklesIcon, LucideStars } from 'lucide-react'
+import { ArrowRight, Brain, File, FileText, FileTextSparklesIcon, LucideStars, Rocket } from 'lucide-react'
 import React, { useRef, useState } from 'react'
-import { useInterviewReport } from '../Hooks/hook';
+import { useCredit, useInterviewReport } from '../Hooks/hook';
+import { useNavigate } from 'react-router';
 
 function InterviewReportInputs() {
+  const {Credit} = useCredit();
+  const navigate = useNavigate();
   const fileRef = useRef(null);
   const [JobDescription, setJobDescription] = useState("")
   const [SelfDescription, setSelfDescription] = useState("")
@@ -67,26 +70,85 @@ function InterviewReportInputs() {
     }
   }
   return (
+    <>
+    
+{Credit.limitReached === true && ( <main className="flex text-[#F5F2EB] items-center justify-center font-serif bg-[#0E0E10]">
+  <section className="border border-[#F59E0B] w-5xl p-5 bg-[#18181A] m-5 rounded-2xl">
+
+    <div className="p-2 md:p-1 flex gap-2 font-serif w-fit items-center border bg-[#292011] text-[#FCD34D] rounded-2xl border-[#F59E0B]">
+      <Rocket className="shrink-0" size={17} />
+      <span className="font-bold text-sm">Unlock Higher Productivity</span>
+    </div>
+
+    <div className="xl:flex justify-between gap-6">
+      <div className="flex-1">
+        <h1 className="text-xl font-bold font-serif mt-5">
+          Need more interview reports and higher request limits?
+        </h1>
+
+        <p className="text-[#A1A1AA] text-sm mt-3 leading-relaxed">
+          Upgrade to Pro and get 5 monthly report credits, 
+          higher request limits, and priority AI processing.
+          Alternatively, purchase a one-time credit pack 
+          without changing your current plan.
+        </p>
+      </div>
+
+      <div className="flex flex-col xl:flex-row gap-2 font-serif mt-5 xl:mt-0">
+        <button
+          type="button"
+          className="flex gap-2 p-2 h-fit rounded-full items-center justify-center bg-[#0E0E10] text-[#FAFAFA] border border-[#27272A]"
+        >
+          <span className="text-sm font-bold">
+            Buy 5 Extra Credits · ₹199
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate("/plan-builder")}
+          className="flex gap-2 p-2 items-center h-fit rounded-full justify-center bg-[#F59E0B] text-[#18181B] hover:bg-[#D97706]"
+        >
+          <span className="text-sm font-bold">
+            Upgrade to Pro · ₹199/month
+          </span>
+          <ArrowRight className="shrink-0" />
+        </button>
+      </div>
+    </div>
+  </section>
+</main>)}
+
   <main className='flex text-[#F5F2EB] items-center justify-center font-serif bg-[#0E0E10]'>
-      <section className='items-center border-white w-2xl p-5 bg-[#18181A] m-5 rounded-2xl min-h-screen'>
-        <div className='flex justify-between'>
-          <div className='flex gap-2 items-center justify-center'>
-            <div className='bg-[#30230D] p-2 text-[#F5A000] flex items-center justify-center h-8 w-8 rounded-full'>
-                <Brain size={25}/>
-            </div>
-            <h1 className='text-xl font-medium'>TalentForge</h1>
-            </div>
-          <div className='flex items-center gap-2 border-slate-800 border h-7 rounded-full px-2 py-2'>
-            <LucideStars size={16} className='text-[#F69E0A]'/> 
-            <span className='text-xs font-medium'>Try Sample brief</span>
-          </div>
+      <section className='items-center border-white w-5xl p-5 bg-[#18181A] m-5 rounded-2xl min-h-screen'>
+        <div className="flex justify-between items-center">
+    <div className="md:flex gap-2 items-center justify-center hidden">
+        <div className="bg-[#30230D] p-2 text-[#F5A000] flex items-center justify-center h-8 w-8 rounded-full">
+            <Brain size={25} />
         </div>
-        <div className='mt-10 items-center flex flex-col justify-center'>
+        <h1 className="text-xl font-medium">TalentForge</h1>
+    </div>
+
+    {/* Available Credits */}
+    <div className="flex items-center mb-10 gap-2 border border-[#3F3420] bg-[#292011] rounded-full px-3 py-2">
+        <LucideStars size={17} className="text-[#F69E0A]" />
+
+        <span className="text-sm font-medium text-[#FCD34D]">
+            {Credit.remainingTokens ?? 0} Credits Available
+        </span>
+    </div>
+
+    <div className="md:flex items-center hidden gap-2 border-slate-800 border h-7 rounded-full px-2 py-2">
+        <LucideStars size={16} className="text-[#F69E0A]" />
+        <span className="text-xs font-medium">Try Sample Brief</span>
+    </div>
+</div>
+        <div className=' items-center flex flex-col justify-center'>
           <h1 className='font-bold text-3xl'>Craft your interview roadmap</h1>
-          <span className='mt-2'>Three focused inputs-your target role, your resume, and your own story-</span>
+          <span className='mt-3'>Three focused inputs-your target role, your resume, and your own story-</span>
           <span>turned into a calm, structed prepartion plan.</span>
         </div>
-        <div className='flex flex-col gap-4'>
+        <div className='flex flex-col gap-4 mt-3'>
           <div className='p-2 mt-2 bg-[#242426] rounded-2xl'>
         <div className='p-5'>
             <div className='flex justify-between'>
@@ -156,13 +218,13 @@ function InterviewReportInputs() {
           </div>
         </div>
         </div>
-        <div className='flex justify-between mt-5'>
+        <div className='flex-col xl:flex-row  justify-between mt-5'>
             <span className='text-sm text-[#A3A3A3]'>0 of 3 sections complete</span>
             <button
     type="button"
     disabled={Loading}
     onClick={handleSubmit}
-    className="p-2 flex items-center justify-center gap-1 rounded-full
+    className="p-2 flex items-center justify-center mt-2 gap-1 rounded-full
     bg-[#F69E0A] text-[#242426] disabled:opacity-50
     disabled:cursor-not-allowed"
 >
@@ -174,6 +236,7 @@ function InterviewReportInputs() {
         </div>
     </section>
     </main>
+      </>
   )
 }
 
