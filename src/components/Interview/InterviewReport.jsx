@@ -42,7 +42,7 @@ function InterviewReport() {
 
     return (
         <main className="bg-[#0E0E10] min-h-screen text-[#F5F2EB]">
-            <div className="w-full px-5 pt-5 lg:px-10 lg:pt-10">
+            <div className="w-full px-5 pt-5 lg:px-10 pb-10 lg:pt-10">
 
                 <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-6">
                     <div className="bg-[#1C1B1B] min-h-[50vh] w-full p-5 sm:p-7 lg:p-10 rounded-2xl min-w-0">
@@ -99,8 +99,11 @@ function InterviewReport() {
 
                             <div className="flex-1 w-full">
                                 <p className="text-sm text-gray-400 leading-relaxed">
-                                    Strong overlap in TypeScript, distributed APIs, and product ownership. Closing two high-priority gaps will bring you to peak readiness.
-                                </p>
+    {skillGaps.length > 0
+        ? `Your profile has a ${score}% match with this job. Focus on improving ${skillGaps.slice(0, 2).join(" and ")} to strengthen your readiness.`
+        : `Your profile has a ${score}% match with this job. Keep strengthening your skills and preparing for the interview.`
+    }
+</p>
                                 <div className="w-full h-1.5 bg-[#302F2F] rounded-full mt-4 overflow-hidden">
                                     <div className="h-full bg-[#F5A000] rounded-full" style={{ width: `${score}%` }}></div>
                                 </div>

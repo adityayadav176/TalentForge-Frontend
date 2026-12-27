@@ -22,11 +22,11 @@ function Home() {
   
             <div className='flex gap-4 mt-6'>
                 <button type="button" onClick={() => navigate("/interviewReportInput")} className='md:p-2 h-12 flex items-center justify-center gap-1 cursor-pointer hover:bg-[#c67f06] text-[#242426] bg-[#F69E0A] rounded-full'>
-                  <span className='text-sm font-medium'>Create My interview Plan</span> 
-                  <ArrowRight className='' size={18}/>
+                  <span className='text-xm font-bold'>Create My interview Plan</span> 
+                  <ArrowRight className="shrink-0" size={20}/>
                 </button>
                 <div className='p-2 flex h-12 items-center justify-center gap-1 cursor-pointer  border border-[#29292B] rounded-full'>
-                  <FileText size={20}/>
+                  <FileText size={20} className='shrink-0'/>
                   <span className='text-sm font-medium'>Upload Resume First</span>
                 </div>
             </div>
