@@ -45,11 +45,9 @@ function App() {
                 <Route path='/report/:reportId' element={<Protected><InterviewReport /></Protected>} />
                 <Route path='*' element={<PageNotFound />} />
             </Routes>
-            {showLayout && (
-                <div className="hidden md:block">
+            {showLayout && 
                     <Footer />
-                </div>
-            )}
+            }
         </>
     )
 }
