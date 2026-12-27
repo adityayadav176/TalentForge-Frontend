@@ -11,6 +11,7 @@ import PageNotFound from './pages/PageNotFound'
 import InterviewReport from "./components/Interview/InterviewReport"
 import Reports from "./pages/Reports"
 import About from "./pages/About"
+import BottomBar from "./pages/BottomBar"
 
 function App() {
     const location = useLocation()
@@ -29,19 +30,26 @@ function App() {
     return (
         <>
             {showLayout && <Navbar />}
+            <div className="md:hidden">
+                <BottomBar/>
+            </div>
 
             <Routes>
                 <Route path='/' element={<Protected><Home /></Protected>} />
                 <Route path='/login' element={<Login />} />
                 <Route path='/about' element={<About />} />
                 <Route path='/signup' element={<Signup />} />
+                <Route path='/bottom' element={<BottomBar />} />
                 <Route path='/interviewReportInput' element={<Protected><InterviewReportInputs /></Protected>} />
                 <Route path='/reports' element={<Protected><Reports /></Protected>} />
                 <Route path='/report/:reportId' element={<Protected><InterviewReport /></Protected>} />
                 <Route path='*' element={<PageNotFound />} />
             </Routes>
-
-            {showLayout && <Footer />}
+            {showLayout && (
+                <div className="hidden md:block">
+                    <Footer />
+                </div>
+            )}
         </>
     )
 }
